@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:liquid_glass_bottom_navbar_plus/liquid_glass_bottom_navbar_plus.dart';
 import 'package:mr_market/features/home/presentation/pages/dashboard_page.dart';
 import 'package:mr_market/features/home/presentation/pages/notifications_page.dart';
@@ -44,7 +45,8 @@ class _HomePageState extends State<HomePage> {
         body: IndexedStack(index: _index, children: _pages),
 
         bottomNavigationBar: LiquidGlassBottomBar(
-          settings: const LiquidGlassSettings(
+          settings: LiquidGlassSettings(
+            variant: kIsWeb ? GlassVariant.forcedFallback : GlassVariant.regular,
             thickness: 14,
             refractiveIndex: 5.5,
             blur: 6,
